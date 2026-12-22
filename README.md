@@ -9,29 +9,28 @@ Rammy is an AI-powered HR assistant for West Chester University. It answers HR-r
 ```
 rammy-hr-chatbot/
 ├── frontend/
-│   ├── embed.html          # WCU HR page with the chatbot embedded
-│   ├── analytics.html      # Analytics dashboard
-│   ├── chat.js             # Chat widget logic — rendering, quick-reply chips, API calls
-│   └── styling.css         # Scoped styles for the chat widget
+│   ├── embed.html             # WCU HR page with the chatbot embedded
+│   ├── analytics.html         # Analytics dashboard
+│   ├── chat.js                # Chat widget logic — rendering, quick-reply chips, API calls
+│   └── styling.css            # Scoped styles for the chat widget
 │
 ├── backend/
-│   ├── chatbot_api.py      # Python Flask service — all chatbot logic, PDF URL resolution
-│   ├── qdrant_setup.py     # One-time script to populate the Qdrant vector database
-│   └── requirements.txt    # Python dependencies
+│   ├── chatbot_api.py         # Python Flask service — all chatbot logic, PDF URL resolution
+|   ├── local_generation.py    # Local answer generation
+|   ├── local_orchestration.py # Local query orchestration
+│   ├── qdrant_setup.py        # One-time script to populate the Qdrant vector database
+│   └── requirements.txt       # Python dependencies
 │
 ├── server/
-│   ├── server.js           # Node.js API gateway + MinIO PDF proxy
-│   └── package.json        # Node.js dependencies
+│   ├── server.js              # Node.js API gateway + MinIO PDF proxy
+│   └── package.json           # Node.js dependencies
 │
 ├── docker/
-│   ├── Dockerfile.python   # Python service container
-│   ├── Dockerfile.node     # Node.js service container
-│   └── docker-compose.yml  # Orchestrates all four services
+│   ├── Dockerfile.python      # Python service container
+│   ├── Dockerfile.node        # Node.js service container
+│   └── docker-compose.yml     # Orchestrates all four services
 │
-├── docs/
-│   └── Next_Steps.txt      # Active development notes
-│
-└── .env                    # Secret keys and config (never commit this)
+└── .env                       # Secret keys and config (never commit this)
 ```
 
 > **Note:** The structure above reflects the recommended organization. See [Folder Organization](#folder-organization) for migration steps.
@@ -58,11 +57,11 @@ Browser (frontend/embed.html + chat.js)
                   ▼
             Python Flask Service  (port 5001)
               PII detection · small-talk routing · context assembly
-                  │                         │
-                  ▼                         ▼
-            Qdrant Vector DB      Answer generation
-              (port 6333)         OpenAI or Ollama (port 11434)
-              semantic retrieval  (provider setting)
+                  │                        │                   │
+                  ▼                        ▼                   ▼
+            Qdrant Vector DB      Local Orchestration  Answer generation
+              (port 6333)         Ollama (port 11434)  Open AI or Ollama (port 11434)
+              semantic retrieval                       (provider setting)                    
                   ▲
                   │
             qdrant_setup.py
