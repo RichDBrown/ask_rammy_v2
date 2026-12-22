@@ -100,8 +100,8 @@ Browser (frontend/embed.html + chat.js)
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/GarrettCrowner/CSC402-Project.git
-cd CSC402-Project
+git clone https://github.com/RichDBrown/ask_rammy_v2.git
+cd ask_rammy_v2
 ```
 
 ### 2. Create your `docker/.env` file
