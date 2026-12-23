@@ -21,8 +21,17 @@ services:
     # Stores HR PDF documents. Upload PDFs via the web console at
     # http://localhost:9001 (user: minioadmin / pass: minioadmin)
     # then re-run qdrant_setup.py to index them.
+    minio-init:
+        image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
+        user: "0:0"
+        entrypoint: ["/bin/sh", "-ec"]
+        command:
+            - 'chown -R "$$(id -u minio):$$(id -g minio)" /data'
+        volumes:
+            - minio_storage:/data
+        restart: "no"
     minio:
-        image: quay.io/minio/minio:latest
+        image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
         container_name: rammy-minio
         command: server /data --console-address ":9001"
         environment:
@@ -36,7 +45,7 @@ services:
         restart: unless-stopped
         healthcheck:
             test:
-                ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+                ["CMD", "wget", "-q", "--spider", "http://localhost:9000/minio/health/live"]
             interval: 10s
             timeout: 5s
             retries: 5
