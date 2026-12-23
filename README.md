@@ -375,9 +375,3 @@ PDF sources are managed separately via the MinIO console.
 | LLM | OpenAI GPT-4.1-mini or Ollama local model, selected by `GENERATION_PROVIDER` |
 | PDF Storage | MinIO (S3-compatible) |
 | Containerization | Docker + Docker Compose |
-
----
-
-## Contributing
-
-This project is developed as part of CSC402 at West Chester University. See `docs/Next_Steps.txt` for current development priorities.
